@@ -111,6 +111,12 @@ require("kanagawa").setup({
             -- TelescopeResultsNormal   = { fg = colors.theme.ui.fg_dim, bg    = "NONE" },
             -- TelescopeResultsBorder   = { fg = colors.theme.ui.bg_m1,  bg    = "NONE" },
             -- TelescopePreviewBorder   = { fg = colors.theme.ui.bg_dim, bg    = "NONE" },
+            VisualNonText          = { fg = colors.theme.ui.bg_p3,  bg = "#223249" },
+            Pmenu                  = { fg = colors.theme.ui.shade0, bg = colors.theme.ui.bg_p1 },
+            PmenuSel               = { fg = "NONE", bg = colors.theme.ui.bg_p2, bold = true },
+            PmenuSbar              = { bg = colors.theme.ui.bg_m1 },
+            PmenuThumb             = { bg = colors.theme.ui.bg_p2 },
+            NormalFloat            = { bg = "NONE" },
         }
     end,
     background = {
