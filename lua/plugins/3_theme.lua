@@ -1,20 +1,3 @@
--- local function make_transparent()
---   local normal_bg = vim.api.nvim_get_hl(0, { name = "Normal", link = false }).bg
---   for name, hl in pairs(vim.api.nvim_get_hl(0, {})) do
---     if not hl.link and (hl.bg == normal_bg or name:match("^Normal") or name:match("Float")
---         or name:match("SignColumn") or name:match("LineNr") or name:match("StatusLine")
---         or name:match("Telescope") or name:match("^GitSigns") or name:match("^DiagnosticSign")) then
---       hl.bg, hl.ctermbg = nil, nil
---       vim.api.nvim_set_hl(0, name, hl)
---     end
---   end
--- end
--- vim.api.nvim_create_autocmd("ColorScheme", {
---   pattern = "gruber-darker",
---   callback = make_transparent,
--- })
--- vim.cmd.colorscheme("gruber-darker")
-
 -- require("rose-pine").setup({
 --     variant                          = "auto",
 --     dark_variant                     = "moon",
@@ -126,25 +109,3 @@ require("kanagawa").setup({
 })
 vim.cmd("colorscheme kanagawa")
 
--- require("catppuccin").setup({ transparent_background = true, })
--- vim.cmd.colorscheme "catppuccin"
-
--- vim.cmd("colorscheme default")
-
--- require("gruber-darker").setup({
---     bold = true,
---     invert = {
---         signs = false,
---         tabline = false,
---         visual = false,
---     },
---     italic = {
---         strings = true,
---         comments = true,
---         operators = false,
---         folds = true,
---     },
---     undercurl = not true,
---     underline = not true,
--- })
--- vim.cmd.colorscheme("gruber-darker")

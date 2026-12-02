@@ -1,5 +1,17 @@
 require("blink.cmp").setup({
-    sources = { default = { "lsp", "path", "snippets", "buffer" }, },
+    -- sources = { default = { "lsp", "path", "snippets", "buffer" }, },
+    sources = { default = { "lsp" } },
+    providers = {
+        lsp = {
+            fallbacks = {},
+            transform_items = function(_, items)
+                local kinds = require("blink.cmp.types").CompletionItemKind
+                return vim.tbl_filter(function(item)
+                    return item.kind ~= kinds.Snippet and item.kind ~= kinds.Text
+                end, items)
+            end,
+        },
+    },
     keymap = {
         ["<C-Space>"] = { "show", "show_documentation", "hide_documentation" },
         ["<Up>"] = { "select_prev", "fallback" },
@@ -13,12 +25,12 @@ require("blink.cmp").setup({
         ["<C-e>"] = { "hide", "fallback" },
         ["<CR>"] = { "accept", "fallback" },
         ["<Tab>"] = {
-            "snippet_forward",
+            -- "snippet_forward",
             "select_next",
             "fallback",
         },
         ["<S-Tab>"] = {
-            "snippet_backward",
+            -- "snippet_backward",
             "select_prev",
             "fallback",
         },

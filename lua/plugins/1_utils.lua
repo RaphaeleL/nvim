@@ -7,56 +7,56 @@ for _, mode in ipairs({ "n", "x" }) do
     vim.keymap.set(mode, "<Leader>l", ":CommentToggle<CR>")
 end
 
-require("grug-far").setup({})
--- vim.keymap.set("n", "<Leader>gr", ":GrugFar<CR>")
-vim.keymap.set("n", "<Leader>gr", function() require("grug-far").open() end)
+-- require("grug-far").setup({})
+-- -- vim.keymap.set("n", "<Leader>gr", ":GrugFar<CR>")
+-- vim.keymap.set("n", "<Leader>gr", function() require("grug-far").open() end)
 
-require("mini.align").setup({
-    mappings = {
-        start = "<leader>a",
-        start_with_preview = "<leader>A",
-    },
-})
+-- require("mini.align").setup({
+--     mappings = {
+--         start = "<leader>a",
+--         start_with_preview = "<leader>A",
+--     },
+-- })
 
 -- require("conform").setup({})
-vim.keymap.set("n", "<leader>f", function()
-    require("conform").format({ async = true, lsp_format = "fallback" })
-    print("Formatted buffer")
-end)
-vim.keymap.set({"n", "v"}, "<leader>rf", function()
-    local mode = vim.fn.mode()
-    local start_pos, end_pos
+-- vim.keymap.set("n", "<leader>f", function()
+--     require("conform").format({ async = true, lsp_format = "fallback" })
+--     print("Formatted buffer")
+-- end)
+-- vim.keymap.set({"n", "v"}, "<leader>rf", function()
+--     local mode = vim.fn.mode()
+--     local start_pos, end_pos
+--
+--     -- Support for visual selection
+--     if mode == "v" or mode == "V" or mode == "" then
+--         -- Get visual selection range
+--         vim.cmd("normal! \\<Esc>")
+--         start_pos = vim.fn.getpos("'<")
+--         end_pos = vim.fn.getpos("'>")
+--
+--         local start_line = start_pos[2] - 1
+--         local end_line = end_pos[2] - 1
+--         local end_col = #vim.fn.getline(end_line + 1)
+--
+--         require("conform").format({
+--             async = true,
+--             lsp_format = "fallback",
+--             range = {
+--                 start = { start_line, 0 },
+--                 ["end"] = { end_line, end_col },
+--             },
+--         })
+--         print("Formatted Selection")
+--     else
+--         require("conform").format({
+--             async = true,
+--             lsp_format = "fallback",
+--         })
+--         print("Formatted buffer")
+--     end
+-- end)
 
-    -- Support for visual selection
-    if mode == "v" or mode == "V" or mode == "" then
-        -- Get visual selection range
-        vim.cmd("normal! \\<Esc>")
-        start_pos = vim.fn.getpos("'<")
-        end_pos = vim.fn.getpos("'>")
-
-        local start_line = start_pos[2] - 1
-        local end_line = end_pos[2] - 1
-        local end_col = #vim.fn.getline(end_line + 1)
-
-        require("conform").format({
-            async = true,
-            lsp_format = "fallback",
-            range = {
-                start = { start_line, 0 },
-                ["end"] = { end_line, end_col },
-            },
-        })
-        print("Formatted Selection")
-    else
-        require("conform").format({
-            async = true,
-            lsp_format = "fallback",
-        })
-        print("Formatted buffer")
-    end
-end)
-
-vim.keymap.set("n", "<Leader>g", "<cmd>LazyGit<CR>")
+-- vim.keymap.set("n", "<Leader>g", "<cmd>LazyGit<CR>")
 
 -- =======================================================
 -- ======= START OF NVIM MULTIPLE CURSOR =================
