@@ -35,7 +35,12 @@ require("blink.cmp").setup({
             "fallback",
         },
     },
-    fuzzy = { implementation = "prefer_rust_with_warning" },
+    fuzzy = {
+        implementation = "lua",
+        -- prebuilt_binaries = {
+        --     force_version = "v1.10.2", -- Match a valid GitHub release tag
+        -- },
+    },
     completion = {
         list = { selection = { preselect = false, auto_insert = true } },
         menu = {
