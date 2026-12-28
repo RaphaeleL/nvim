@@ -27,6 +27,13 @@ vim.api.nvim_create_autocmd("UIEnter", {
                     changedelete = { text = "-" },
                     untracked = { text = "+" },
                 },
+                signs_staged = {
+                    add = { text = "+" },
+                    change = { text = "~" },
+                    delete = { text = "-" },
+                    topdelete = { text = "-" },
+                    changedelete = { text = "-" },
+                },
             })
         end)
     end

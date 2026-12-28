@@ -73,12 +73,12 @@ syn region ardoInterpolation matchgroup=ardoInterpolationDelim start=/\\\@<!{/ e
 " ---------------------------------------------------------------------------
 " Directives: exactly the ones the lexer knows (`#` is never a comment)
 " ---------------------------------------------------------------------------
-syn match ardoDirective /#\%(import\|load\|library\|c_import\|assert\|all\|char\|repeat\|type\|cast\|ignore\|error\|go\|run\|unsafe\|require\|call\|borrow\|maybe\|copy\|on\|extern\|c_callback\|export\|decorate\|deprecated\|no_trace\|inline\|noinline\|cold\|pre\|post\|likely\|unlikely\|thread_local\|fields\|autoinit\|no_eq\|value\|flags\|embed\|quote\|insert\|todo\|unreachable\|here\|packed\|align\|bits\|key\|if\|target\|empty\)\>/
+syn match ardoDirective /#\%(import\|load\|library\|c_import\|assert\|all\|repeat\|type\|ignore\|error\|go\|run\|unsafe\|scope\|require\|call\|borrow\|maybe\|copy\|on\|extern\|c_callback\|export\|decorate\|deprecated\|no_trace\|inline\|noinline\|cold\|pre\|post\|likely\|unlikely\|thread_local\|fields\|autoinit\|no_eq\|value\|flags\|embed\|code\|template\|todo\|unreachable\|here\|packed\|align\|bits\|key\|if\|target\|empty\)\>/
 
 " ---------------------------------------------------------------------------
 " Keywords, types, names
 " ---------------------------------------------------------------------------
-syn keyword ardoKeyword and as break case continue default defer deinit else enum fails fn for if in match not or pub return struct then to try until while xx
+syn keyword ardoKeyword and as break case continue default goto defer deinit else enum fails fn for if in match not or pub return struct then to try until while xx
 " Contextual keywords: plain identifiers to the lexer, keywords where they appear.
 syn keyword ardoKeyword using union var is
 " `type Name = T;` / `distinct type Name = T;` only at the start of a declaration (`it.type` stays a name)
@@ -96,7 +96,7 @@ syn keyword ardoBuiltinType bool char byte short ushort int uint long ulong s8 s
 syn match ardoType     /\<[A-Z]\w*\>/
 syn match ardoConstant /\<[A-Z][A-Z_0-9]\+\>/
 syn match ardoFunction /\<fn\s\+\zs\w\+/
-" `name :: fn(...)`, `name :: #on Type fn(...)` (ADR-210, ADR-215)
+" `name :: fn(...)`, `name :: #on Type fn(...)`
 syn match ardoFunction /\<\w\+\ze\s*::\s*\%(#\w\+\%((.\{-})\)\=\s\+\)*\%(\w\|[.<>, ]\)*\s*\%(#\w\+\%((.\{-})\)\=\s\+\)*fn\>/
 " `str(x)` is a builtin only when called: `str.concat` is the str module.
 syn match ardoBuiltin  /\<str\ze\s*(/

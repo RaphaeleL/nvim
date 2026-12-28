@@ -6,16 +6,6 @@ vim.api.nvim_create_autocmd("FileType", {
     end,
 })
 
-vim.api.nvim_create_autocmd("FileType", {
-    pattern = "ao",
-    callback = function()
-        vim.opt_local.tabstop = 4
-        vim.opt_local.shiftwidth = 4
-        vim.opt_local.softtabstop = 4
-        vim.opt_local.expandtab = true
-    end,
-})
-
 -- Attach LSP 
 vim.api.nvim_create_autocmd("LspAttach", {
     callback = function(ev)
@@ -25,22 +15,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
             return
         end
 
-        -- NOTE: inbuilt completions, this can replace all completion plugins
-        --         C-x C-o -> trigger completion
-        --         C-n     -> next completion
-        --         C-p     -> previous completion
-        --         C-y     -> confirm completion
-
-        -- if client.server_capabilities.completionProvider then
-        --     vim.bo[bufnr].omnifunc = "v:lua.vim.lsp.omnifunc"
-        -- end
-        -- if client.server_capabilities.definitionProvider then
-        --     vim.bo[bufnr].tagfunc = "v:lua.vim.lsp.tagfunc"
-        -- end
-        -- if client:supports_method("textDocument/completion", bufnr) then
-        --   vim.lsp.completion.enable(true, client.id, bufnr, { autotrigger = not true })
-        -- end
-
         --- Disable semantic tokens
         client.server_capabilities.semanticTokensProvider = nil
 
@@ -48,13 +22,14 @@ vim.api.nvim_create_autocmd("LspAttach", {
         local function opt(desc, others)
             return vim.tbl_extend("force", { silent = true, buffer = bufnr, desc = desc }, others or {})
         end
-        vim.keymap.set("n", "gd", ":lua vim.lsp.buf.definition()<cr>", opt("Go to definition"))
-        vim.keymap.set("n", "gr", ":lua vim.lsp.buf.references()<cr>", opt("Show References"))
-        vim.keymap.set("n", "gi", ":lua vim.lsp.buf.implementation()<cr>", opt("Go to implementation"))
-		vim.keymap.set("n", "K", ":lua vim.lsp.buf.signature_help()<cr>", opt("Toggle Signature Help"))
-        vim.keymap.set("n", "<Leader>la", ":lua vim.lsp.buf.code_action()<cr>", opt("Code Action"))
-        vim.keymap.set("n", "<Leader>lr", ":lua vim.lsp.buf.rename()<cr>", opt("Rename"))
-        vim.keymap.set("n", "<Leader>ls", ":lua vim.lsp.buf.document_symbol()<cr>", opt("Doument Symbols"))
+        vim.keymap.set("n", "gd", vim.lsp.buf.definition, opt("Go to definition"))
+        vim.keymap.set("n", "gr", vim.lsp.buf.references, opt("Show References"))
+        vim.keymap.set("n", "gi", vim.lsp.buf.implementation, opt("Go to implementation"))
+        vim.keymap.set("n", "K", vim.lsp.buf.signature_help, opt("Signature Help"))
+
+        vim.keymap.set("n", "<Leader>la", vim.lsp.buf.code_action, opt("Code Action"))
+        vim.keymap.set("n", "<Leader>lr", vim.lsp.buf.rename, opt("Rename"))
+        vim.keymap.set("n", "<Leader>ls", vim.lsp.buf.document_symbol, opt("Document Symbols"))
         -- "float = true" is deprecated, "on_jump" is the replacement
         local function jump_with_float(count)
             vim.diagnostic.jump({ count = count, on_jump = function() vim.diagnostic.open_float() end })
@@ -64,12 +39,15 @@ vim.api.nvim_create_autocmd("LspAttach", {
     end,
 })
 
--- Highlight Yanking and Putting (vim.hl.hl_op is new in 0.13,
--- vim.highlight.on_yank is deprecated)
-vim.api.nvim_create_autocmd({ "TextYankPost", "TextPutPost" }, {
-	group = vim.api.nvim_create_augroup("HighlightYank", {}),
-	pattern = "*",
-	callback = function() vim.hl.hl_op({ higroup = "IncSearch", timeout = 40, }) end,
+-- Highlight Yanking and Putting (vim.hl.hl_op is new in 0.13, vim.highlight.on_yank is deprecated)
+vim.api.nvim_create_autocmd("TextYankPost", {
+    group = vim.api.nvim_create_augroup("HighlightYank", { clear = true }),
+    callback = function()
+        vim.hl.hl_op({
+            higroup = "IncSearch",
+            timeout = 40,
+        })
+    end,
 })
 
 -- Open Oil in the default Folder View when started with a directory argument
@@ -95,10 +73,10 @@ vim.api.nvim_create_autocmd("BufReadPost", {
 	callback = function(event)
 		local exclude = { "gitcommit" }
 		local buf = event.buf
-		if vim.tbl_contains(exclude, vim.bo[buf].filetype) or vim.b[buf].lazyvim_last_loc then
+		if vim.tbl_contains(exclude, vim.bo[buf].filetype) or vim.b[buf].last_loc_restored then
 			return
 		end
-		vim.b[buf].lazyvim_last_loc = true
+		vim.b[buf].last_loc_restored = true
 		local mark = vim.api.nvim_buf_get_mark(buf, '"')
 		local lcount = vim.api.nvim_buf_line_count(buf)
 		if mark[1] > 0 and mark[1] <= lcount then
@@ -113,7 +91,7 @@ vim.api.nvim_create_autocmd("FileType", {
 	pattern = { "gitcommit", "markdown" },
 	callback = function()
 		vim.opt_local.wrap = true
-		vim.opt_local.spell = true
+		vim.opt_local.spell = false
 	end,
 })
 
@@ -126,21 +104,13 @@ vim.api.nvim_create_autocmd({ "FileType" }, {
 	end,
 })
 
--- no spell in markdown
-vim.api.nvim_create_autocmd("FileType", {
-	pattern = { "markdown" },
-	command = "setlocal nospell",
-})
-
 -- Set local settings for terminal buffers
 vim.api.nvim_create_autocmd("TermOpen", {
-	group = vim.api.nvim_create_augroup("custom-term-open", {}),
-	callback = function()
-		vim.opt_local.number = false
-		vim.opt_local.relativenumber = false
-		vim.opt_local.scrolloff = 0
-		vim.opt.numberwidth = 2
-
-		vim.bo.filetype = "terminal"
-	end,
+    group = vim.api.nvim_create_augroup("custom-term-open", { clear = true }),
+    callback = function()
+        vim.opt_local.number = false
+        vim.opt_local.relativenumber = false
+        vim.opt_local.scrolloff = 0
+        vim.opt_local.numberwidth = 2
+    end,
 })

@@ -40,14 +40,14 @@
   (#lua-match? @type "^[A-Z]")
   (#not-lua-match? @type "^[A-Z][A-Z0-9_]+$"))
 
-; `geo.Point.new(3)`: a capitalized middle segment names a type too (ADR-180)
+; `geo.Point.new(3)`: a capitalized middle segment names a type too
 ((field_expression value: (field_expression field: (identifier) @type))
   (#lua-match? @type "^[A-Z]")
   (#not-lua-match? @type "^[A-Z][A-Z0-9_]+$"))
 
-(const_declaration receiver: (_) @type) ; `Point.ORIGIN :: ...` (ADR-181)
+(const_declaration receiver: (_) @type) ; `Point.ORIGIN :: ...`
 
-; `Box<int>.of(1)`: the generic head of an associated call is a type (ADR-183)
+; `Box<int>.of(1)`: the generic head of an associated call is a type
 ((field_expression value: (generic_expression function: (identifier) @type))
   (#lua-match? @type "^[A-Z]"))
 
@@ -60,7 +60,7 @@
 
 (function_declaration name: (identifier) @function)
 (function_declaration receiver: (_) name: (identifier) @function.method)
-(function_declaration name: (operator_name) @operator) ; ADR-162
+(function_declaration name: (operator_name) @operator) ; 
 
 (call_expression function: (identifier) @function.call)
 (call_expression function: (field_expression field: (identifier) @function.method.call))
@@ -129,6 +129,7 @@
   "while"
   "break"
   "continue"
+  "goto"
 ] @keyword.repeat
 
 [
@@ -160,7 +161,7 @@
   (#any-of? @keyword
     "async" "await" "class" "impl" "module" "nil" "trait" "use" "yield"))
 
-; `none`: the missing value of a `!T` (ADR-199)
+; `none`: the missing value of a `!T`
 ((identifier) @constant.builtin
   (#eq? @constant.builtin "none"))
 (optional_type "#maybe" @keyword)
@@ -178,10 +179,9 @@
   "#assert"
   "#on"
   "#all"
-  "#char"
   "#embed"
-  "#quote"
-  "#insert"
+  "#code"
+  "#template"
   "#repeat"
   "#type"
   "#ignore"
@@ -193,13 +193,13 @@
   "#here"
   "#unreachable"
   "#unsafe"
+  "#scope"
   "#likely"
   "#unlikely"
   "is"
   "#require"
   "#call"
   "#error"
-  "#cast"
   "#if"
   "#target"
   "#bits"
@@ -261,7 +261,6 @@
 [ "(" ")" "[" "]" "{" "}" ] @punctuation.bracket
 (type_arguments [ "<" ">" ] @punctuation.bracket)
 (type_parameters [ "<" ">" ] @punctuation.bracket)
-(cast_directive [ "<" ">" ] @punctuation.bracket)
 [ "," "." ":" ";" ] @punctuation.delimiter
 
 ; ------------------------------------------------------------------- comments
@@ -276,7 +275,7 @@
 
 
 
-; `case Shape.rect(h = hh)`: a named payload field (ADR-184)
+; `case Shape.rect(h = hh)`: a named payload field
 (field_pattern name: (identifier) @property)
 (struct_pattern type: (identifier) @type)
 
